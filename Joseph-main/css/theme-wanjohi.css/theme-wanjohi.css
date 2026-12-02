@@ -82,7 +82,7 @@ html[data-theme="dark"] .float-words span{color:#aebdd2;opacity:.07}
 html[data-theme="dark"] .button-github{border-color:var(--line)}
 .button-github:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
 .hero-portrait{display:flex;justify-content:center;align-items:center}
-.portrait-image{display:block;width:min(400px,82vw);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:top center;background:#e8e4da;border:6px solid #fff;box-shadow:0 24px 50px rgba(29,39,51,.18)}
+.portrait-image{display:block;width:min(320px,82vw);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:top center;background:#e8e4da;border:6px solid #fff;box-shadow:0 24px 50px rgba(29,39,51,.18)}
 html[data-theme="dark"] .portrait-image{border-color:#1d2531;box-shadow:0 24px 50px rgba(0,0,0,.5)}
 
 /* ---------- Tool strip ---------- */
