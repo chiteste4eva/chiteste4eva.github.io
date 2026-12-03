@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RevSymphony is an autonomous inbound revenue-ops agent: it triages Gmail, Slack, WhatsApp and voicemail, resolves the same person across channels into one conversation, classifies intent, scores revenue value, replies in seconds, books meetings and follows up — with a human-approval gate on high-value deals. Built with Christopher Wanjohi. Python, FastAPI, Docker, live on Fly.io.">
+  <meta name="theme-color" content="#262522">
+  <title>RevSymphony | Joseph Nwankwo</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <script src="js/portfolio.js" defer></script>
+  <link rel="canonical" href="https://josephnwankwo.com/blog-revsymphony.html">
+  <meta name="author" content="Joseph Nwankwo">
+  <meta property="og:site_name" content="Joseph Nwankwo">
+  <meta property="og:title" content="RevSymphony | Joseph Nwankwo">
+  <meta property="og:description" content="An autonomous revenue-ops agent that answers every inbound lead across email, Slack, WhatsApp and voice in seconds — and knows the same person across all of them.">
+  <meta property="og:image" content="https://josephnwankwo.com/assets/revsymphony.jpg">
+  <meta property="og:url" content="https://josephnwankwo.com/blog-revsymphony.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RevSymphony | Joseph Nwankwo">
+  <meta name="twitter:image" content="https://josephnwankwo.com/assets/revsymphony.jpg">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Joseph Nwankwo, home"><span class="monogram" aria-hidden="true">JN<span>.</span></span><span>Joseph Nwankwo</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <nav id="site-nav" aria-label="Main navigation"><a href="index.html#about">About</a><a href="index.html#expertise">Expertise</a><a href="index.html#work">Work</a><a href="index.html#education">Education</a><a class="nav-contact" href="index.html#contact">Let’s talk <span aria-hidden="true">↗</span></a></nav>
+  </div></header>
+  <main id="main">
+    <div class="container article-header"><p class="eyebrow">PERSPECTIVE / AI ENGINEERING</p><h1>RevSymphony.<br><em>An autonomous revenue-ops agent.</em></h1><p class="lead">Inbound leads land in your email, your DMs, your WhatsApp, your voicemail — and slip through the cracks while the team sleeps. RevSymphony answers every one in seconds: it triages four channels at once, works out who is writing and what the conversation is worth, replies on the same channel, books the meeting, and follows up — without a human in the loop.</p><div class="article-meta">Joseph Nwankwo · AI agents &amp; systems · May 2026</div></div>
+    <article class="container article-body" aria-label="RevSymphony">
+      <p><img src="assets/revsymphony.jpg" alt="RevSymphony landing page — live triage feed stitching an email lead and a WhatsApp follow-up into one conversation" style="width:100%;height:auto;border-radius:12px"></p>
+
+      <p><strong>At a glance:</strong> single-process Python <strong>FastAPI</strong> service with an operator dashboard · four inbound channels — <strong>Gmail, Slack, WhatsApp, and voice</strong> (Twilio) · <strong>cross-channel identity resolution</strong> (email + Slack + phone → one contact, one conversation) · two-model reasoning — gpt-4.1-mini classifies, gpt-4.1 writes the reply · a transparent revenue estimator — <em>base × intent × confidence × urgency</em> · a <strong>$15K human-approval gate</strong> on high-value deals · Docker, deployed live on Fly.io · built with <strong>Christopher Wanjohi</strong>.</p>
+
+      <h2>The problem.</h2>
+      <p>Most leads are lost quietly. They arrive wherever the customer happened to write — an email thread on Tuesday, a Slack DM yesterday, a voicemail this morning — and each channel shows only its own fragment. First response is slow because a human has to notice, read, and decide; and speed is the whole game, because most leads pick the first vendor who responds. The second failure is subtler: even a fast team treats the same person as three strangers, because nothing stitches the channels together. RevSymphony was built against both failures: answer in seconds, and know it is the same person every time.</p>
+
+      <h2>What it does.</h2>
+      <p>Every inbound message, on any channel, travels the same path. A channel adapter normalizes it into one message format. <strong>Identity resolution</strong> matches the sender against known contacts — email address, Slack handle, phone number — and stitches the message onto the one running conversation for that person. The reasoning layer classifies intent (lead, support, spam, other) with a confidence score; below 0.7 confidence it re-classifies with more context, and if it is still unsure it hands the message to a human instead of guessing — <em>needs_review</em>, nothing sent. Confident messages get a priority and a <strong>revenue estimate</strong> from a formula whose every operand is shown in the dashboard — no "trust the algorithm." Then the decision engine acts: reply on the same channel in the business's voice, send a calendar invite when the conversation calls for a meeting, or schedule the follow-up that lands two days later when a lead goes quiet.</p>
+
+      <h2>The control that matters.</h2>
+      <p>Autonomy has a floor price. Any conversation valued at <strong>$15,000 or more</strong> is never auto-sent: the agent drafts the reply, posts it to the ops Slack channel and the dashboard review queue, and waits. A human clicks Approve before anything goes out. In production to date, that gate has caught <strong>every</strong> high-value lead before sending — 100%, the one number in the system that is not allowed to be approximate. The agent handles the volume; humans approve the deals that matter most.</p>
+
+      <h2>The honest numbers.</h2>
+      <p>The project keeps its own evaluation file, and we wrote the misses in it too. Intent classification runs at about <strong>92% accuracy</strong> on a 30-message hand-labeled regression set — against a 95% target, so that gap is documented, not hidden. End-to-end replies land in roughly <strong>3–4 seconds</strong> at the median (about 7 seconds at p95, on the LLM's tail). And the revenue estimator's accuracy against operator judgment is, in the file's own words, <em>not yet measured rigorously</em> — the formula is transparent and auditable line by line, which is what makes the number defensible before it is precise. The test suite runs the whole system against mocked channels, so every behavior above is exercised without touching a live inbox.</p>
+      <blockquote>Speed wins the lead. Identity wins the conversation. And the deals big enough to hurt are the ones a human still approves.</blockquote>
+      <h2>How it runs.</h2>
+      <p>One FastAPI process, one event log, one operator dashboard — deliberately debuggable by a human, not just performant. It ships as a Docker image and runs in production on Fly.io with a persistent volume holding the identity-resolution state, so the stitching survives restarts. Prompts live in their own files, editable without a code change; the safety rules and the agent's voice contract are documents in the repo, loaded at startup, not buried in code.</p>
+      <h2>The team.</h2>
+      <p>RevSymphony was built by the two of us — <strong>Christopher Wanjohi</strong> and me. The code lives in a private repository; the product itself is live, and this page is the public record of what it does and how honestly it is measured.</p>
+      <div class="article-footer"><a class="text-link" href="https://revsymphony-sunlit-fog-7359.fly.dev" target="_blank" rel="noopener">Visit the live app <span aria-hidden="true">↗</span></a><br><a class="text-link" href="index.html">Back to my portfolio <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <section class="contact-section"><div class="container"><p class="eyebrow">LET’S CONNECT</p><h2>Have a question?<br><em>Let’s work through it.</em></h2><p>Get in touch about analytics opportunities or collaborations.</p><a class="button button-light" href="mailto:chibuzo.joseph@outlook.com">Email Joseph <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="site-footer container"><a class="brand" href="index.html"><span class="monogram" aria-hidden="true">JN<span>.</span></span><span>Joseph Nwankwo</span></a><p>© <span data-year>2026</span> Joseph Nwankwo. All rights reserved.</p><a class="back-top" href="index.html">Back to portfolio ↑</a></footer>
+</body>
+</html>
