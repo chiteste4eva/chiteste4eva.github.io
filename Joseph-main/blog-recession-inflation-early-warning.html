@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A real-time early-warning AI system for recession and inflation risk: 433 months of U.S. macroeconomic data from FRED, BLS, the U.S. Treasury and NBER, machine-learning models that flag recession risk 1, 6 and 12 months ahead, and ARIMA/SARIMA inflation forecasts. M.S. capstone at The Catholic University of America, presented at IEEE BigData 2026.">
+  <meta name="theme-color" content="#262522">
+  <title>A Real-Time Early-Warning AI System for Recession and Inflation Risk | Joseph Nwankwo</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <script src="js/portfolio.js" defer></script>
+  <link rel="canonical" href="https://josephnwankwo.com/blog-recession-inflation-early-warning.html">
+  <meta name="author" content="Joseph Nwankwo">
+  <meta property="og:site_name" content="Joseph Nwankwo">
+  <meta property="og:title" content="A Real-Time Early-Warning AI System for Recession and Inflation Risk | Joseph Nwankwo">
+  <meta property="og:description" content="Machine learning on 36 years of U.S. macroeconomic data to flag recession risk 6 and 12 months ahead — catching about 95% of recessions — and to forecast inflation.">
+  <meta property="og:image" content="https://josephnwankwo.com/assets/recession-inflation-early-warning.jpg">
+  <meta property="og:url" content="https://josephnwankwo.com/blog-recession-inflation-early-warning.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Real-Time Early-Warning AI System for Recession and Inflation Risk | Joseph Nwankwo">
+  <meta name="twitter:image" content="https://josephnwankwo.com/assets/recession-inflation-early-warning.jpg">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Joseph Nwankwo, home"><span class="monogram" aria-hidden="true">JN<span>.</span></span><span>Joseph Nwankwo</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <nav id="site-nav" aria-label="Main navigation"><a href="index.html#about">About</a><a href="index.html#expertise">Expertise</a><a href="index.html#work">Work</a><a href="index.html#education">Education</a><a class="nav-contact" href="index.html#contact">Let’s talk <span aria-hidden="true">↗</span></a></nav>
+  </div></header>
+  <main id="main">
+    <div class="container article-header"><p class="eyebrow">PERSPECTIVE / MACHINE LEARNING</p><h1>A Real-Time Early-Warning AI System for<br><em>Recession and Inflation Risk.</em></h1><p class="lead">Recessions are only declared months after they have already begun, and inflation surprises land on households and businesses with no warning at all. The signals exist — they are just scattered across four federal data sources. So we built a system that gathers them into one dataset and trains models to call the turn early: recession risk 1, 6, and 12 months ahead, and inflation forecasts alongside.</p><div class="article-meta">Joseph Nwankwo · Machine learning &amp; economics · Spring 2026</div></div>
+    <article class="container article-body" aria-label="A Real-Time Early-Warning AI System for Recession and Inflation Risk">
+      <p><img src="assets/recession-inflation-early-warning.jpg" alt="Treasury yield-curve spreads and the 5-year breakeven inflation rate, 1990–2026, from the project's dataset" style="width:100%;height:auto;border-radius:12px"></p>
+
+      <p><strong>At a glance:</strong> one unified monthly dataset — <strong>433 months × 42 indicators, January 1990 to January 2026</strong> — merged from FRED, the Bureau of Labor Statistics, the U.S. Treasury, and NBER · recession classifiers (Logistic Regression, Random Forest, SVM, XGBoost) at 1-, 6-, and 12-month horizons · inflation models (ARIMA, SARIMA, Random Forest, XGBoost, Ridge, SVR) · final M.S. capstone at The Catholic University of America, built with <strong>Christopher Wanjohi</strong> and <strong>James Nartey</strong> under Dr. Lin-Ching Chang · presented as a paper and poster at <strong>IEEE BigData 2026</strong>.</p>
+
+      <h2>The problem.</h2>
+      <p>By the time a recession is official, it has usually been underway for months — NBER declarations lag the economy they describe. Inflation is the mirror problem: by the time it shows up in prices, the decisions it punishes were made quarters earlier. Anyone planning hiring, inventory, borrowing, or a household budget is steering by a rear-view mirror. The raw material for a forward view exists — the yield curve, jobless claims, credit spreads, consumer sentiment — but it lives in four different sources, on four different release schedules, in four different shapes. Nobody makes decisions off four spreadsheets. They might off one early-warning system.</p>
+
+      <h2>The data.</h2>
+      <p>We collected macroeconomic indicators from the four public sources economists actually trust: <strong>FRED</strong> (GDP, interest rates, market indicators), the <strong>Bureau of Labor Statistics</strong> (unemployment, payrolls, jobless claims, JOLTS openings), the <strong>U.S. Treasury</strong> (the full yield curve, 3-month to 10-year), and <strong>NBER</strong> (the official recession record the models learn from). Each source was cleaned on its own terms, then merged into a single modeling-ready dataset: 433 monthly rows and 42 columns — labor-market gauges, price indexes and breakeven inflation rates, the federal funds rate, high-yield credit spreads, the VIX, the S&amp;P 500, oil, housing starts and permits, consumer sentiment, the Sahm Rule indicator, and the two yield-curve spreads (10Y–2Y and 10Y–3M) that have preceded every modern recession. The targets are explicit: <em>will a recession begin within the next 1, 6, or 12 months</em> — plus inflation itself.</p>
+
+      <h2>How it was built.</h2>
+      <p><strong>The pipeline.</strong> Collection scripts per source feed a merge step that aligns everything to a monthly grain, engineers the features (spreads, lags, target columns for each horizon), and hands one clean table to the modeling notebooks. The workflow — sources → collection → cleaning → merge → feature engineering → modeling → evaluation — is documented end to end, so the whole system can be rebuilt from raw public data.</p>
+      <p><strong>The recession models.</strong> Four classifier families — Logistic Regression, Random Forest, SVM, and XGBoost, plus an ensemble — were trained and tuned separately for each horizon, because the economy gives different warnings at different distances: the yield curve speaks a year out, claims and sentiment speak months out. Evaluation weighted what an early-warning system is actually for: <strong>recall</strong> — of the recessions that came, how many did we catch?</p>
+      <p><strong>The inflation models.</strong> Classical time-series models (ARIMA and seasonal SARIMA, order-selected by AIC) were benchmarked against machine-learning regressors (Random Forest, XGBoost, Ridge, SVR) on RMSE, MAE, and R² — a fair fight between econometrics and ML on the same splits.</p>
+
+      <h2>The results.</h2>
+      <p><strong>Twelve months out, the system works.</strong> The best 12-month models reached about <strong>0.82 accuracy with recall of 0.95</strong> — they caught roughly 95% of recessions a full year ahead — with balanced accuracy around 0.86. The honest cost: precision near 0.5, meaning about half the alarms were false. For an early-warning system that trade is the right one — a false alarm costs vigilance; a missed recession costs a business.</p>
+      <p><strong>Six months out, the signal holds.</strong> The best 6-month configurations reached recall of 0.88–1.00 with balanced accuracy around 0.81–0.86 — the warnings arrive later, but they still arrive.</p>
+      <p><strong>One month out, the models taught us something else.</strong> Recessions are so rare month-to-month that the 1-month models mostly learned to say "no recession" — near-perfect accuracy, zero warnings. We reported that as it is: a class-imbalance lesson, and the reason the system leans on the 6- and 12-month horizons, where the data can actually speak.</p>
+      <p><strong>On inflation, the classical models earned their place.</strong> Seasonal ARIMA configurations tracked inflation with <strong>R² up to 0.97</strong> (RMSE ≈ 0.89) on the reported splits, ahead of the machine-learning regressors — a result we kept in the write-up rather than burying, because the point of the benchmark was to find out, not to win.</p>
+      <blockquote>An early-warning system is not judged by how rarely it cries wolf. It is judged by whether it was watching when the wolf actually came.</blockquote>
+      <h2>The team, and what it became.</h2>
+      <p>This was a group capstone — built with <strong>Christopher Wanjohi</strong> and <strong>James Nartey</strong> as the final project of our M.S. in Data Analytics at The Catholic University of America, advised by <strong>Dr. Lin-Ching Chang</strong>. The work outgrew the classroom: we developed it into a research paper and poster presented at <strong>IEEE BigData 2026</strong>. The code lives in our team's private repository; this page is the public record of what we built and what it found.</p>
+      <h2>What is next.</h2>
+      <p>Scheduled refreshes so the warning is computed on each month's new data rather than a frozen dataset, and a live dashboard of the current risk readings — the same indicators on the chart above, updated as the sources publish.</p>
+      <div class="article-footer"><a class="text-link" href="index.html">Back to my portfolio <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <section class="contact-section"><div class="container"><p class="eyebrow">LET’S CONNECT</p><h2>Have a question?<br><em>Let’s work through it.</em></h2><p>Get in touch about analytics opportunities or collaborations.</p><a class="button button-light" href="mailto:chibuzo.joseph@outlook.com">Email Joseph <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="site-footer container"><a class="brand" href="index.html"><span class="monogram" aria-hidden="true">JN<span>.</span></span><span>Joseph Nwankwo</span></a><p>© <span data-year>2026</span> Joseph Nwankwo. All rights reserved.</p><a class="back-top" href="index.html">Back to portfolio ↑</a></footer>
+</body>
+</html>
